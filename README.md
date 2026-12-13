@@ -4,6 +4,20 @@
 
 RMPMは **Relative Manifesto-Positioning Map** の略です。確認できない記録を「活動していない」という評価へ変換せず、地域・議会側の情報公開状況も合わせて示します。
 
+
+## Awards / 受賞実績
+
+- 第4回インフォメーション・ヘルスAWARD オープン部門 特別賞
+- 主催：NHK財団
+- 全応募653件
+
+RMPM received a Special Award in the Open Division of the 4th Information Health Award organized by the NHK Foundation, Japan.
+
+## Live Demo / 公開デモ
+
+https://rmpm-demo.vercel.app/
+
+
 ## 1. 作成したファイル一覧
 
 - `index.html` — Vite SPAのHTMLエントリとページ・SNS共有メタデータ
