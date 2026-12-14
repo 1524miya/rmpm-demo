@@ -128,7 +128,10 @@ function RecordStatus({ policy }) {
 function ActivityPanel({ policy, candidate, onSource }) {
   const counts = activityCounts(policy, candidate);
   if (!policy.previous) return <div><RecordStatus policy={policy}/><div className="first-candidate compact"><strong>過去比較の対象となる活動は表示していません</strong><p>今回が初回立候補であり、既存候補との活動量比較は行いません。新人であることを「活動なし」とは扱いません。</p></div></div>;
-  return <div><RecordStatus policy={policy}/>{policy.activities.length > 0 ? <><div className="activity-counts">{counts.map(({kind,count})=><div key={kind}><span>{kind}</span><strong>{count}<small>件</small></strong></div>)}</div><ul className="activity-list">{policy.activities.map((a,i)=><li key={a.year+a.text}><time>{a.year}</time><span><b>{a.type || classifyActivity(a.text)}</b>{a.text}</span>{policy.sources[i] && <button onClick={()=>onSource(policy.sources[i])}>出典を見る</button>}</li>)}</ul></> : <div className="unconfirmed-activity"><strong>公開資料上、該当する活動を確認できませんでした</strong><p>{policy.recordNote}</p></div>}<p className="count-note">種類別の確認件数です。単純加算せず、総合点・活動の質・政治活動全体を示すものではありません。</p></div>;
+  return <div><RecordStatus policy={policy}/>{policy.activities.length > 0 ? <><div className="activity-counts">{counts.map(({kind,count})=><div key={kind}><span>{kind}</span><strong>{count}<small>件</small></strong></div>)}</div><ul className="activity-list">{policy.activities.map(a => {
+    const source = a.sourceId && policy.sources.find(s => s.id === a.sourceId);
+    return <li key={a.year+a.text}><time>{a.year}</time><span><b>{a.type || classifyActivity(a.text)}</b>{a.text}</span>{source && <button onClick={()=>onSource(source)}>出典を見る</button>}</li>;
+  })}</ul></> : <div className="unconfirmed-activity"><strong>公開資料上、該当する活動を確認できませんでした</strong><p>{policy.recordNote}</p></div>}<p className="count-note">種類別の確認件数です。単純加算せず、総合点・活動の質・政治活動全体を示すものではありません。</p></div>;
 }
 
 function HistoryTimeline({ policy }) {
